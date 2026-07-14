@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# xps5x-website
 
-## Getting Started
+Marketing and download site for [XPS5X](https://github.com/Whoisraeen/XPS5X) — a
+clean-room, open-source PS5 compatibility layer for Windows, written in Rust.
 
-First, run the development server:
+Live site: **https://whoisraeen.github.io/xps5x-website/**
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router, static export via `output: "export"`)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- Deployed to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`)
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export to out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`basePath`/`assetPrefix` are set to `/xps5x-website` for production builds only,
+so the dev server serves from the root while GitHub Pages serves from the
+project subpath.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Every push to `main` builds the site and deploys `out/` to GitHub Pages
+(source: GitHub Actions). A `.nojekyll` file is included so Pages serves the
+`_next/` asset directory as-is.
 
-## Learn More
+## Content policy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This site uses only original text and CSS visuals. It contains no Sony or
+PlayStation logos, trade dress, or game artwork, and links only to the XPS5X
+open-source repository and its release assets.
